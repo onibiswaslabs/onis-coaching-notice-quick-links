@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8">
+  <title>Notice Quick Links</title>
+  <style>
+    :root {
+      --primary: #2563eb;
+      --primary-hover: #1d4ed8;
+      --bg: #f8fafc;
+      --card-bg: #ffffff;
+      --input-bg: #f8fafc;
+      --text-main: #0f172a;
+      --text-muted: #64748b;
+      --border: #e2e8f0;
+      --badge-bg: #eff6ff;
+      --badge-text: #2563eb;
+      --shadow: 0 2px 6px rgba(15, 23, 42, 0.05);
+    }
+
+    body.dark-mode {
+      --primary: #3b82f6;
+      --primary-hover: #60a5fa;
+      --bg: #0f172a;
+      --card-bg: #1e293b;
+      --input-bg: #0f172a;
+      --text-main: #f1f5f9;
+      --text-muted: #94a3b8;
+      --border: #334155;
+      --badge-bg: rgba(59, 130, 246, 0.15);
+      --badge-text: #60a5fa;
+      --shadow: 0 2px 8px rgba(0, 0, 0, 0.35);
+    }
+
+    body {
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      margin: 0;
+      padding: 14px;
+      background-color: var(--bg);
+      color: var(--text-main);
+      transition: background-color 0.25s, color 0.25s;
+      min-height: 100vh;
+      box-sizing: border-box;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .main-content {
+      flex: 1;
+    }
+
+    /* হেডার ও কন্ট্রোল বাটন */
+    .header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border);
+    }
+    .header h3 {
+      margin: 0;
+      font-size: 16px;
+      color: var(--text-main);
+      display: flex;
+      align-items: center;
+      gap: 7px;
+    }
+    .header-controls {
+      display: flex;
+      gap: 6px;
+    }
+    .icon-tool-btn {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 7px;
+      padding: 6px 8px;
+      cursor: pointer;
+      color: var(--text-muted);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.2s;
+    }
+    .icon-tool-btn:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    /* টগল বাটন */
+    .toggle-form-btn {
+      width: 100%;
+      padding: 10px;
+      background: linear-gradient(135deg, #2563eb, #3b82f6);
+      color: #ffffff;
+      border: none;
+      border-radius: 8px;
+      font-size: 13.5px;
+      font-weight: 600;
+      cursor: pointer;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 6px;
+      box-shadow: 0 3px 8px rgba(37, 99, 235, 0.25);
+      transition: transform 0.15s, box-shadow 0.15s;
+      margin-bottom: 12px;
+    }
+    .toggle-form-btn:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 4px 12px rgba(37, 99, 235, 0.35);
+    }
+
+    /* কলাপসিবল এন্ট্রি ফর্ম */
+    .form-container {
+      display: none;
+      background: var(--card-bg);
+      padding: 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow);
+      margin-bottom: 14px;
+      animation: slideDown 0.2s ease-out;
+    }
+    .form-container.show {
+      display: block;
+    }
+    @keyframes slideDown {
+      from { opacity: 0; transform: translateY(-6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .form-title {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--primary);
+      margin-bottom: 8px;
+      display: block;
+    }
+
+    .field-label {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--text-muted);
+      margin-bottom: 3px;
+      display: block;
+    }
+
+    input, select {
+      width: 100%;
+      padding: 8px 10px;
+      margin-bottom: 8px;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      box-sizing: border-box;
+      font-size: 12.5px;
+      background-color: var(--input-bg);
+      color: var(--text-main);
+      transition: border-color 0.2s;
+    }
+    input:focus, select:focus {
+      outline: none;
+      border-color: var(--primary);
+    }
+
+    .social-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+    }
+    .social-grid input {
+      margin-bottom: 6px;
+      font-size: 12px;
+      padding: 7px 8px;
+    }
+
+    .form-actions {
+      display: flex;
+      gap: 8px;
+      margin-top: 6px;
+    }
+    .save-btn {
+      flex: 2;
+      padding: 8px;
+      background-color: #10b981;
+      color: white;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 13px;
+    }
+    .save-btn:hover { background-color: #059669; }
+    .cancel-btn {
+      flex: 1;
+      padding: 8px;
+      background-color: var(--border);
+      color: var(--text-main);
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 13px;
+    }
+
+    /* সার্চ ও ক্যাটাগরি ফিল্টার */
+    .search-wrapper {
+      position: relative;
+      margin-bottom: 10px;
+    }
+    .search-wrapper svg {
+      position: absolute;
+      left: 10px;
+      top: 9px;
+      color: var(--text-muted);
+    }
+    .search-wrapper input {
+      padding-left: 32px;
+      margin-bottom: 0;
+      background: var(--card-bg);
+    }
+
+    .category-tabs {
+      display: flex;
+      gap: 5px;
+      overflow-x: auto;
+      padding-bottom: 6px;
+      margin-bottom: 10px;
+      scrollbar-width: none;
+    }
+    .category-tabs::-webkit-scrollbar { display: none; }
+    .cat-tab {
+      padding: 4px 10px;
+      font-size: 11.5px;
+      font-weight: 600;
+      border-radius: 20px;
+      border: 1px solid var(--border);
+      background: var(--card-bg);
+      color: var(--text-muted);
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.2s;
+    }
+    .cat-tab.active, .cat-tab:hover {
+      background: var(--primary);
+      color: #ffffff;
+      border-color: var(--primary);
+    }
+
+    /* তালিকা ও কার্ড ডিজাইন */
+    .link-list {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+    }
+    .link-item {
+      background: var(--card-bg);
+      padding: 10px 11px;
+      margin-bottom: 8px;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      transition: transform 0.15s;
+    }
+    .link-item:hover {
+      transform: translateY(-1px);
+    }
+    .item-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 6px;
+    }
+    .item-info {
+      flex: 1;
+    }
+    .site-name {
+      font-weight: 600;
+      font-size: 13.5px;
+      color: var(--text-main);
+      display: block;
+      word-break: break-word;
+      margin-bottom: 3px;
+    }
+    .cat-badge {
+      display: inline-block;
+      font-size: 10px;
+      padding: 2px 7px;
+      border-radius: 4px;
+      background: var(--badge-bg);
+      color: var(--badge-text);
+      font-weight: 600;
+    }
+
+    /* সোশ্যাল ও ওয়েব আইকন রো */
+    .actions-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      align-items: center;
+      padding-top: 6px;
+      border-top: 1px dashed var(--border);
+    }
+    .social-btn {
+      width: 28px;
+      height: 28px;
+      border-radius: 7px;
+      display: inline-flex;
+      justify-content: center;
+      align-items: center;
+      text-decoration: none;
+      color: #ffffff;
+      transition: transform 0.15s, opacity 0.15s;
+    }
+    .social-btn:hover {
+      transform: scale(1.08);
+      opacity: 0.92;
+    }
+    .btn-web { background-color: #0d9488; }
+    .btn-fb { background-color: #1877f2; }
+    .btn-yt { background-color: #ef4444; }
+    .btn-ig { background: linear-gradient(45deg, #f09433, #dc2743, #bc1888); }
+    .btn-tt { background-color: #111827; border: 1px solid #374151; }
+    .btn-wa { background-color: #22c55e; }
+
+    .item-controls {
+      margin-left: auto;
+      display: flex;
+      gap: 2px;
+      align-items: center;
+    }
+    .edit-btn, .del-btn {
+      background: transparent;
+      border: none;
+      color: var(--text-muted);
+      cursor: pointer;
+      padding: 4px 6px;
+      border-radius: 5px;
+      display: inline-flex;
+      align-items: center;
+    }
+    .edit-btn:hover {
+      color: var(--primary);
+      background: rgba(37, 99, 235, 0.12);
+    }
+    .del-btn:hover {
+      color: #ef4444;
+      background: rgba(239, 68, 68, 0.12);
+    }
+    .empty-msg {
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 12.5px;
+      margin-top: 25px;
+      line-height: 1.5;
+    }
+
+    /* ফুটার */
+    .footer {
+      margin-top: 18px;
+      padding-top: 10px;
+      border-top: 1px solid var(--border);
+      text-align: center;
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+    .footer a {
+      color: var(--primary);
+      text-decoration: none;
+      font-weight: 600;
+    }
+    .footer a:hover {
+      text-decoration: underline;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="main-content">
+    <!-- হেডার -->
+    <div class="header">
+      <h3>
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#2563eb" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"></path></svg>
+        নোটিশ পোর্টাল
+      </h3>
+      <div class="header-controls">
+        <button class="icon-tool-btn" id="themeToggleBtn" title="Light / Dark Mode"></button>
+        <button class="icon-tool-btn" id="exportBtn" title="ব্যাকআপ ডাউনলোড (Export)">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+        </button>
+        <button class="icon-tool-btn" id="importBtn" title="ব্যাকআপ রিস্টোর (Import)">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="17 8 12 3 7 8"></polyline><line x1="12" y1="3" x2="12" y2="15"></line></svg>
+        </button>
+        <input type="file" id="importFile" accept=".json" style="display:none;">
+      </div>
+    </div>
+
+    <!-- টগল বাটন -->
+    <button class="toggle-form-btn" id="toggleFormBtn">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+      <span>নতুন প্রতিষ্ঠান যুক্ত করুন</span>
+    </button>
+
+    <!-- কলাপসিবল ফর্ম (Add ও Edit উভয়ের জন্য) -->
+    <div class="form-container" id="formContainer">
+      <span class="form-title" id="formTitle">➕ নতুন প্রতিষ্ঠান যুক্ত করুন</span>
+
+      <span class="field-label">প্রতিষ্ঠানের তথ্য *</span>
+      <input type="text" id="siteName" placeholder="নাম (যেমন: শিক্ষা বোর্ড / ঢাবি / স্কুল)">
+      <select id="siteCategory">
+        <option value="সরকারি/বোর্ড">🏛️ সরকারি / বোর্ড</option>
+        <option value="স্কুল">🏫 স্কুল</option>
+        <option value="কলেজ">🏢 কলেজ</option>
+        <option value="ভার্সিটি">🎓 ভার্সিটি</option>
+        <option value="অন্যান্য">📌 অন্যান্য</option>
+      </select>
+
+      <span class="field-label">লিংকসমূহ (যেগুলো প্রয়োজন সেগুলো দিন)</span>
+      <div class="social-grid">
+        <input type="text" id="webUrl" placeholder="🌐 Website URL">
+        <input type="text" id="fbUrl" placeholder="📘 Facebook URL">
+        <input type="text" id="ytUrl" placeholder="▶️ YouTube URL">
+        <input type="text" id="igUrl" placeholder="📸 Instagram URL">
+        <input type="text" id="ttUrl" placeholder="🎵 TikTok URL">
+        <input type="text" id="waUrl" placeholder="💬 WhatsApp লিংক/নম্বর">
+      </div>
+
+      <div class="form-actions">
+        <button class="save-btn" id="addBtn">✓ সেভ করুন</button>
+        <button class="cancel-btn" id="cancelBtn">বাতিল</button>
+      </div>
+    </div>
+
+    <!-- সার্চ বার -->
+    <div class="search-wrapper">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+      <input type="text" id="searchInput" placeholder="নাম দিয়ে খুঁজুন...">
+    </div>
+
+    <!-- ক্যাটাগরি ফিল্টার -->
+    <div class="category-tabs" id="categoryTabs">
+      <button class="cat-tab active" data-cat="ALL">সবগুলো</button>
+      <button class="cat-tab" data-cat="সরকারি/বোর্ড">বোর্ড/সরকারি</button>
+      <button class="cat-tab" data-cat="স্কুল">স্কুল</button>
+      <button class="cat-tab" data-cat="কলেজ">কলেজ</button>
+      <button class="cat-tab" data-cat="ভার্সিটি">ভার্সিটি</button>
+      <button class="cat-tab" data-cat="অন্যান্য">অন্যান্য</button>
+    </div>
+
+    <!-- তালিকা -->
+    <ul class="link-list" id="linkList"></ul>
+  </div>
+
+  <!-- ফুটার -->
+  <footer class="footer">
+    Developed by <a href="https://www.facebook.com/ony669" target="_blank" rel="noopener noreferrer">Oni Biswas</a>
+  </footer>
+
+  <script src="sidepanel.js"></script>
+</body>
+</html>

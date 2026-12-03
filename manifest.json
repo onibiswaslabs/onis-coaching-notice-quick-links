@@ -1,0 +1,29 @@
+{
+  "manifest_version": 3,
+  "name": "Oni's Coaching Notice Quick Links",
+  "version": "3.019.1",
+  "description": "Quick access to educational websites and social pages via Side Panel.",
+  "permissions": [
+    "sidePanel",
+    "storage"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "side_panel": {
+    "default_path": "sidepanel.html"
+  },
+  "action": {
+    "default_title": "Open Notice Links",
+    "default_icon": {
+      "16": "icon.svg",
+      "48": "icon.svg",
+      "128": "icon.svg"
+    }
+  },
+  "icons": {
+    "16": "icon.svg",
+    "48": "icon.svg",
+    "128": "icon.svg"
+  }
+}
